@@ -1,4 +1,4 @@
-UUID = forge@jcrussell.github.io
+UUID = forge@jpduduch.github.io
 INSTALL_PATH = $(HOME)/.local/share/gnome-shell/extensions/$(UUID)
 MSGSRC = $(wildcard po/*.po)
 

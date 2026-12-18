@@ -5,7 +5,7 @@
 - **Restart GNOME Shell:** log out and back in (on X11, `Alt+F2`, `r`, Enter also
   works).
 - **Check what's enabled:** `gnome-extensions list --enabled` should show
-  `forge@jcrussell.github.io`. If it also shows `forge@jmmaranan.com`, two copies are
+  `forge@jpduduch.github.io`. If it also shows `forge@jmmaranan.com`, two copies are
   tiling; [remove the old one](../../README.md#upgrading-from-forgejmmaranancom).
 - **Reload config files:** `Super+Shift+r` ([what it reloads](config.md)).
 

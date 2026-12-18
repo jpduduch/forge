@@ -1,10 +1,10 @@
 {
-  "name": "Forge",
-  "description": "Tiling and window manager for GNOME\n- Please report bugs/issues on https://github.com/jcrussell/forge/issues",
+  "name": "Forge (jpduduch)",
+  "description": "Tiling and window manager for GNOME\n- Please report bugs/issues on https://github.com/jpduduch/forge/issues",
   "gettext-domain": "forge",
-  "uuid": "forge@jcrussell.github.io",
+  "uuid": "forge@jpduduch.github.io",
   "settings-schema": "org.gnome.shell.extensions.forge",
   "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
   "session-modes": ["user", "unlock-dialog"],
-  "url": "https://github.com/jcrussell/forge"
+  "url": "https://github.com/jpduduch/forge"
 }

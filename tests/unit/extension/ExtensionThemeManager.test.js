@@ -21,7 +21,7 @@ describe("ExtensionThemeManager stylesheets", () => {
     vi.spyOn(St.ThemeContext, "get_for_stage").mockReturnValue({ get_theme: () => theme });
     configMgr = themeConfig({ bundled, overrides: `.window-tiled-border { border-color: blue; }` });
     mgr = new ExtensionThemeManager({
-      metadata: { uuid: "forge@jcrussell.github.io" },
+      metadata: { uuid: "forge@jpduduch.github.io" },
       configMgr,
       settings: {},
     });

@@ -205,7 +205,7 @@ def _window_modes(shell_proxy):
     """The mode of every window node in Forge's tree."""
     return shell_proxy.eval(
         """(() => {
-          const wm = Main.extensionManager.lookup('forge@jcrussell.github.io').stateObj.extWm;
+          const wm = Main.extensionManager.lookup('forge@jpduduch.github.io').stateObj.extWm;
           return JSON.stringify(wm.tree.getNodeByType('WINDOW').map((n) => n.mode));
         })()"""
     )

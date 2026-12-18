@@ -85,5 +85,5 @@ reject AI-generated extensions. The zip is still EGO-shaped (`make dist`).
 
 ```bash
 sha256sum -c SHA256SUMS
-gh attestation verify forge@jcrussell.github.io.zip --repo jcrussell/forge
+gh attestation verify forge@jpduduch.github.io.zip --repo jcrussell/forge
 ```

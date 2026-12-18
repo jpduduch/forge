@@ -1,13 +1,10 @@
-# Forge (maintained by Claude)
-
-[![CI](https://github.com/jcrussell/forge/actions/workflows/testing.yml/badge.svg)](https://github.com/jcrussell/forge/actions/workflows/testing.yml)
-[![codecov](https://codecov.io/github/jcrussell/forge/graph/badge.svg?token=MFNOBH5D4L)](https://codecov.io/github/jcrussell/forge)
+# Forge (jpduduch)
 
 > [!NOTE]
-> Maintained by Claude, used daily by [@jcrussell](https://github.com/jcrussell).
-> This fork ships under its own UUID and versioning for now; the hope is to merge it
-> back upstream ([discussion](https://github.com/orgs/forge-ext/discussions/501)).
-> PRs welcome.
+> Personal fork of [jcrussell/forge](https://github.com/jcrussell/forge) under its own
+> UUID, `forge@jpduduch.github.io`, so no updater or distro package replaces it.
+> Sync with `git fetch upstream && git merge upstream/main`.
+> Test a build in a nested shell with `make devkit` (see below).
 
 i3/sway-style tiling for GNOME Shell 45–51, on X11 and Wayland. A fork of
 [Forge](https://github.com/forge-ext/forge).
@@ -24,15 +21,15 @@ i3/sway-style tiling for GNOME Shell 45–51, on X11 and Wayland. A fork of
 
 ## Install
 
-Download `forge@jcrussell.github.io.zip` and `SHA256SUMS` from the
-[latest release](https://github.com/jcrussell/forge/releases/latest), then:
+Download `forge@jpduduch.github.io.zip` and `SHA256SUMS` from the
+[latest release](https://github.com/jpduduch/forge/releases/latest), then:
 
 ```bash
 sha256sum -c SHA256SUMS    # optional: verify the download
-gh attestation verify forge@jcrussell.github.io.zip --repo jcrussell/forge   # optional: verify provenance
-gnome-extensions install --force forge@jcrussell.github.io.zip
+gh attestation verify forge@jpduduch.github.io.zip --repo jpduduch/forge   # optional: verify provenance
+gnome-extensions install --force forge@jpduduch.github.io.zip
 # log out and back in so GNOME Shell sees the extension, then:
-gnome-extensions enable forge@jcrussell.github.io
+gnome-extensions enable forge@jpduduch.github.io
 ```
 
 `enable` reports "does not exist" until the shell has rescanned, hence the log-out
