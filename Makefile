@@ -24,7 +24,7 @@ SHELL := /bin/bash
 HAS_XGETTEXT := $(shell command -v xgettext &>/dev/null && echo yes || echo no)
 HAS_MSGFMT := $(shell command -v msgfmt &>/dev/null && echo yes || echo no)
 
-.PHONY: all clean install schemas uninstall enable disable log debug check-deps \
+.PHONY: all clean install schemas uninstall enable disable log debug check-deps devkit devkit-open \
 	dev prod build metadata compilemsgs update-pot update-po dist purge restart test test-x test-open \
 	format lint check unit-test unit-test-watch unit-test-coverage \
 	docker-test-build unit-test-docker unit-test-docker-watch unit-test-docker-coverage \
@@ -184,10 +184,12 @@ install:
 	cp -r temp/* $(INSTALL_PATH)
 	@# Upstream and pre-v2026.11.0 builds used the old UUID; with both enabled, two
 	@# copies tile at once. `list` sees system (distro-packaged) installs too.
-	@if gnome-extensions list 2>/dev/null | grep -qx "forge@jmmaranan.com"; then \
-		echo "WARNING: forge@jmmaranan.com is also installed; if both are enabled, both tile at once."; \
-		echo "Remove it: gnome-extensions uninstall forge@jmmaranan.com (or uninstall the distro package)"; \
-	fi
+	@for other in forge@jmmaranan.com forge@jcrussell.github.io; do \
+		if gnome-extensions list 2>/dev/null | grep -qx "$$other"; then \
+			echo "WARNING: $$other is also installed; if both are enabled, both tile at once."; \
+			echo "Remove it: gnome-extensions uninstall $$other (or uninstall the distro package)"; \
+		fi; \
+	done
 
 uninstall:
 	rm -rf $(INSTALL_PATH)
@@ -241,6 +243,16 @@ test-nested: horizontal-line
 test-open: CMD=gnome-text-editor
 test-open:
 	GDK_BACKEND=wayland WAYLAND_DISPLAY=wayland-forge $(ENVVARS) $(CMD) $(ARGS)&
+
+# GNOME 49+ dropped `gnome-shell --nested`; run the build in a mutter-devkit shell
+# with its own XDG dirs and dconf, so nothing is installed or enabled in the
+# running session. Open apps in it with `make devkit-open CMD=...`.
+devkit: build
+	scripts/devkit.sh
+
+devkit-open: CMD=gnome-text-editor
+devkit-open:
+	scripts/devkit-open.sh $(CMD) $(ARGS)
 
 # When developing locally
 test: disable uninstall clean build debug install enable test-nested

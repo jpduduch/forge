@@ -33,3 +33,6 @@ coverage/
 # Editor / toolchain local state
 .idea/
 mise.toml
+
+# Nested mutter-devkit sandbox (make devkit)
+.nested/
