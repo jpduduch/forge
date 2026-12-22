@@ -8,6 +8,7 @@ Makefile
 dist
 *~
 temp
+.nested
 gschemas.compiled
 *.zip
 *.exe
