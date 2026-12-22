@@ -197,6 +197,10 @@
             <default>true</default>
             <summary>Whether to show preview hint DND</summary>
         </key>
+        <key type="b" name="window-animations-enabled">
+            <default>true</default>
+            <summary>Whether tiled windows slide to their new place when the layout changes</summary>
+        </key>
         <key type="b" name="showtab-decoration-enabled">
             <default>true</default>
             <summary>Whether to show the tab decoration or not</summary>

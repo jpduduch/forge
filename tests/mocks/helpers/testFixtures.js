@@ -33,6 +33,7 @@ export const DEFAULT_SETTINGS = {
   "focus-border-toggle": false,
   "focus-border-hidden-on-single": false,
   "split-border-toggle": false,
+  "window-animations-enabled": true,
 
   // Gaps
   "window-gap-size": 0,

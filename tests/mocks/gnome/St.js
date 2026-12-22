@@ -235,6 +235,10 @@ export function __resetScaleFactor() {
   _scaleFactor = 1;
 }
 
+// Shell-side St.Settings: tests flip the fields on the shared instance
+const stSettings = { enable_animations: true };
+export const Settings = { get: () => stSettings };
+
 export class ThemeContext {
   static get_for_stage(stage) {
     return new ThemeContext();
@@ -271,6 +275,7 @@ export default {
   PolicyType,
   Label,
   Button,
+  Settings,
   ThemeContext,
   Icon,
   Side,

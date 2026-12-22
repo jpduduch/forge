@@ -58,6 +58,14 @@ lasts only until focus moves to another tile.
 `Ctrl+Alt` chords float the focused window and place it on a third, two thirds or
 the center of the screen. `Super+c` tiles it again.
 
+## Animations
+
+Tiled windows slide and stretch to their new place when the layout changes; borders
+and tab bars move with them. Resizing with the mouse or keyboard stays immediate.
+Turn it off with **Animate layout changes** (Preferences → Appearance,
+`window-animations-enabled`). GNOME's own animation and reduced-motion settings also
+turn it off.
+
 ## Golden ratio
 
 Resizes the focused window against its neighbour at about 1.618:1, keeping the tree

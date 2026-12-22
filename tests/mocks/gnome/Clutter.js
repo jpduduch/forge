@@ -67,6 +67,7 @@ export const Orientation = {
 export const AnimationMode = {
   LINEAR: 0,
   EASE_OUT_QUAD: 1,
+  EASE_OUT_QUINT: 2,
 };
 
 export const PickMode = {

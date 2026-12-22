@@ -186,6 +186,11 @@
           "description": "Show preview hint during drag-and-drop",
           "default": false
         },
+        "window-animations-enabled": {
+          "type": "boolean",
+          "description": "Animate tiled windows when the layout changes",
+          "default": true
+        },
         "showtab-decoration-enabled": {
           "type": "boolean",
           "description": "Show tab decoration in tabbed mode",

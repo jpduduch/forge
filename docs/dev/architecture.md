@@ -60,6 +60,7 @@ ROOT ─ WORKSPACE ─ MONITOR ─┬─ WINDOW
 | `command.js` `CommandHandler` | Turns a user action into tree mutations. |
 | `focus.js` `FocusManager` | Focus tracking and the active-window signal lifecycle. |
 | `decoration.js` `DecorationManager` | Stacked/tabbed decorations and their actors. |
+| `window-animator.js` `WindowAnimator` | Slides tiled windows to their new frame. |
 | `keybindings.js` `Keybindings` | Registers shell keybindings → `CommandHandler`; drag modifier mask. |
 | `workspace.js` `WorkspaceManager` | Workspace nodes + per-workspace signal lifecycle + renumbering. |
 | `monitor.js` `MonitorManager` | Monitor-per-workspace nodes; split orientation per monitor geometry. |

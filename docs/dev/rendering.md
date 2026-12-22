@@ -79,6 +79,20 @@ matches the current frame, so an app can commit an older request afterwards.
 `updateMetaPositionSize()` renders again when a tiled window's frame differs from
 its requested rect (`_isOffItsTile`), whatever has focus.
 
+### Layout animation (`window-animator.js`)
+
+`WindowAnimator.frameChanged()` runs on `position-changed`/`size-changed`, not in
+`move()`: on Wayland the frame changes only once the app has drawn. It transforms the
+window actor back over the rect it was last shown at and eases the transform away, so
+`get_frame_rect()` is always the final rect and a change mid-animation continues from
+the shown position. Borders and the tab bar copy the transform (`syncFollowers`).
+
+- `move()` strips other effects' transitions, never Forge's own (`isAnimating`).
+- Not animated: a first placement (the open effect plays), any change during a grab,
+  floats, unmapped actors, and maximize/fullscreen, which the shell animates.
+- The shell's `Main.wm._prepareAnimationInfo` is not used: it freezes the actor until
+  a size change, which a move to an equal-sized tile never sends.
+
 ### Fullscreen / maximize gotchas
 
 A fullscreen window keeps `mode === TILE` (fullscreen doesn't change node mode), so:
