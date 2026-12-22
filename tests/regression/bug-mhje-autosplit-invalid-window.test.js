@@ -40,7 +40,7 @@ describe("Bug forge-mhje: auto-split ignores invalid / already-tracked windows",
     ctx.tree.createNode(monitor.nodeValue, NODE_TYPES.WINDOW, w1).mode = WINDOW_MODES.TILE;
     ctx.display.get_focus_window.mockReturnValue(w0);
 
-    const commandSpy = vi.spyOn(wm(), "command");
+    const splitSpy = vi.spyOn(ctx.tree, "split");
     const popup = createMockWindow({
       wm_class: "Popup",
       id: 3,
@@ -49,7 +49,7 @@ describe("Bug forge-mhje: auto-split ignores invalid / already-tracked windows",
 
     wm().trackWindow(ctx.display, popup);
 
-    expect(commandSpy).not.toHaveBeenCalledWith(expect.objectContaining({ name: "Split" }));
+    expect(splitSpy).not.toHaveBeenCalled();
     // w0 stays directly under the monitor — no phantom wrapping CON.
     expect(ctx.tree.findNode(w0).parentNode).toBe(monitor);
   });
@@ -63,12 +63,12 @@ describe("Bug forge-mhje: auto-split ignores invalid / already-tracked windows",
     ctx.tree.createNode(monitor.nodeValue, NODE_TYPES.WINDOW, w1).mode = WINDOW_MODES.TILE;
     ctx.display.get_focus_window.mockReturnValue(w0);
 
-    const commandSpy = vi.spyOn(wm(), "command");
+    const splitSpy = vi.spyOn(ctx.tree, "split");
 
     // Re-track w1 (as a reload replay would).
     wm().trackWindow(ctx.display, w1);
 
-    expect(commandSpy).not.toHaveBeenCalledWith(expect.objectContaining({ name: "Split" }));
+    expect(splitSpy).not.toHaveBeenCalled();
     expect(ctx.tree.findNode(w0).parentNode).toBe(monitor);
   });
 });

@@ -12,8 +12,9 @@ bottom). New windows join the focused container.
 - `Super+g` flips the focused container's direction.
 - `Super+v` / `Super+z` split the focused window vertically / horizontally. Splits
   nest, which is how complex layouts are built.
-- **Quarter tiling** (`auto-split-enabled`, off) picks the direction from the
-  focused window's shape instead. A direction chosen with `Super+v` / `Super+z`
+- **Quarter tiling** (`auto-split-enabled`, off) splits the window a new one
+  opens beside along its longer side: the focused window, or the last focused one
+  when you launch from a dock. Windows already open are not rearranged. A direction chosen with `Super+v` / `Super+z`
   still wins.
 - **Auto re-orient on close** (`auto-reorient-on-close`, off) flips a split to match
   its shape when a child closes. It overrides directions you set by hand.
