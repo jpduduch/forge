@@ -191,6 +191,27 @@
           "description": "Animate tiled windows when the layout changes",
           "default": true
         },
+        "window-animation-duration": {
+          "type": "integer",
+          "description": "Duration of the layout change animation in milliseconds",
+          "minimum": 50,
+          "maximum": 1000,
+          "default": 400
+        },
+        "window-animation-easing": {
+          "type": "string",
+          "description": "Easing of the layout change animation",
+          "enum": [
+            "ease-out-quad",
+            "ease-out-cubic",
+            "ease-out-quint",
+            "ease-out-expo",
+            "ease-out-back",
+            "ease-in-out-cubic",
+            "linear"
+          ],
+          "default": "ease-out-quint"
+        },
         "showtab-decoration-enabled": {
           "type": "boolean",
           "description": "Show tab decoration in tabbed mode",

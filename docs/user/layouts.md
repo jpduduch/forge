@@ -63,7 +63,10 @@ the center of the screen. `Super+c` tiles it again.
 Tiled windows slide and stretch to their new place when the layout changes; borders
 and tab bars move with them. Resizing with the mouse or keyboard stays immediate.
 Turn it off with **Animate layout changes** (Preferences → Appearance,
-`window-animations-enabled`). GNOME's own animation and reduced-motion settings also
+`window-animations-enabled`). **Animation duration**
+(`window-animation-duration`, 50-1000 ms) and **Animation easing**
+(`window-animation-easing`) next to it set the speed and the feel; they apply from the
+next layout change. GNOME's own animation and reduced-motion settings also
 turn it off.
 
 ## Golden ratio

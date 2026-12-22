@@ -34,6 +34,8 @@ export const DEFAULT_SETTINGS = {
   "focus-border-hidden-on-single": false,
   "split-border-toggle": false,
   "window-animations-enabled": true,
+  "window-animation-duration": 400,
+  "window-animation-easing": "ease-out-quint",
 
   // Gaps
   "window-gap-size": 0,

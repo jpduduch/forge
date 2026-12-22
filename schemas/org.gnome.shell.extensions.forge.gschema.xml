@@ -201,6 +201,24 @@
             <default>true</default>
             <summary>Whether tiled windows slide to their new place when the layout changes</summary>
         </key>
+        <key type="u" name="window-animation-duration">
+            <range min="50" max="1000"/>
+            <default>400</default>
+            <summary>Duration of the layout change animation in milliseconds</summary>
+        </key>
+        <key type="s" name="window-animation-easing">
+            <choices>
+                <choice value="ease-out-quad"/>
+                <choice value="ease-out-cubic"/>
+                <choice value="ease-out-quint"/>
+                <choice value="ease-out-expo"/>
+                <choice value="ease-out-back"/>
+                <choice value="ease-in-out-cubic"/>
+                <choice value="linear"/>
+            </choices>
+            <default>"ease-out-quint"</default>
+            <summary>Easing of the layout change animation (a Clutter animation mode)</summary>
+        </key>
         <key type="b" name="showtab-decoration-enabled">
             <default>true</default>
             <summary>Whether to show the tab decoration or not</summary>

@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import Clutter from "gi://Clutter";
 import St from "gi://St";
 import { NODE_TYPES } from "../../../lib/extension/tree.js";
 import { WINDOW_MODES } from "../../../lib/extension/window.js";
@@ -128,6 +129,21 @@ describe("WindowAnimator", () => {
     land(RIGHT_TOP);
     expectRect(drawn(), LEFT);
     expect(actor.eased).toMatchObject(identity);
+  });
+
+  it("reads the duration and easing for each animation", () => {
+    land(RIGHT);
+    expect(actor.eased).toMatchObject({
+      duration: 400,
+      mode: Clutter.AnimationMode.EASE_OUT_QUINT,
+    });
+    ctx.settings.set_uint("window-animation-duration", 250);
+    ctx.settings.set_string("window-animation-easing", "ease-out-back");
+    land(LEFT);
+    expect(actor.eased).toMatchObject({
+      duration: 250,
+      mode: Clutter.AnimationMode.EASE_OUT_BACK,
+    });
   });
 
   it("animates a move that keeps the size (a swap)", () => {
