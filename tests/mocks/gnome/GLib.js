@@ -46,6 +46,10 @@ export const PRIORITY_LOW = 100;
 
 export const SOURCE_REMOVE = false;
 
+export function get_monotonic_time() {
+  return Math.round(performance.now() * 1000);
+}
+
 export function timeout_add(priority, interval, callback) {
   // Mock timeout - return a fake ID
   return Math.random();
@@ -90,6 +94,7 @@ export default {
   PRIORITY_HIGH,
   PRIORITY_LOW,
   SOURCE_REMOVE,
+  get_monotonic_time,
   timeout_add,
   idle_add,
   source_remove,

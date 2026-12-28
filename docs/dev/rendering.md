@@ -79,6 +79,15 @@ matches the current frame, so an app can commit an older request afterwards.
 `updateMetaPositionSize()` renders again when a tiled window's frame differs from
 its requested rect (`_isOffItsTile`), whatever has focus.
 
+An app can commit a replaced request on another monitor: Chromium commits every
+request in turn, and displays waking one by one replace several. Following such a
+commit in the tree requests a tile there while the next commit is on its way back,
+so the window alternates between monitors forever. `move()` keeps the requests it
+replaced in `_forgeSupersededRects`, and the two paths that re-home a window by its
+live monitor (`updateMetaWorkspaceMonitor()`, `_rehomeWindowToLiveLocation()`) leave
+it in its tile when `_isLateCommit()` finds its frame among them. They expire after
+`LATE_COMMIT_USEC`; any other move still re-homes the window.
+
 ### Layout animation (`window-animator.js`)
 
 `WindowAnimator.frameChanged()` runs on `position-changed`/`size-changed`, not in
